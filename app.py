@@ -49,7 +49,7 @@ if st.button("Check Email"):
                 # UI Display
                 if label == "spam":
                     st.error(f"🚨 Spam Detected ({confidence*100:.2f}% confidence)")
-                elif label == "ham":
+                elif label == "Not spam":
                     st.success(f"✅ Not Spam ({confidence*100:.2f}% confidence)")
                 # else:
                 #     st.warning(f"⚠️ Uncertain ({confidence*100:.2f}% confidence)")
