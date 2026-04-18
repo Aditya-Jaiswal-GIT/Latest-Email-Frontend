@@ -51,8 +51,8 @@ if st.button("Check Email"):
                     st.error(f"🚨 Spam Detected ({confidence*100:.2f}% confidence)")
                 elif label == "ham":
                     st.success(f"✅ Not Spam ({confidence*100:.2f}% confidence)")
-                else:
-                    st.warning(f"⚠️ Uncertain ({confidence*100:.2f}% confidence)")
+                # else:
+                #     st.warning(f"⚠️ Uncertain ({confidence*100:.2f}% confidence)")
 
             else:
                 st.error(f"API Error: {response.status_code}")
