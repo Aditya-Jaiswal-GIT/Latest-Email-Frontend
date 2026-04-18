@@ -2,72 +2,55 @@ import streamlit as st
 import requests
 from url import url
 
-# 🔗 Replace with your deployed FastAPI URL
 API_URL = url
 
-st.set_page_config(
-    page_title="Email Spam Detector",
-    page_icon="📧",
-    layout="centered"
-)
+st.set_page_config(page_title="Email Spam Detector", layout="centered")
 
 st.title("📧 Email Spam Detection")
-st.markdown("Detect whether an email is **Spam or Not Spam** using AI 🚀")
+st.write("Enter email details below:")
 
-# -------------------------
-# Input Fields
-# -------------------------
+# Inputs
 subject = st.text_input("Subject")
 
 email_text = st.text_area("Email Content")
 
 sender_email = st.text_input("Sender Email")
+sender_domain = st.text_input("Sender Domain")
 
-# -------------------------
-# Helper: Format text safely
-# -------------------------
+# 🔥 Auto-fix function (important)
 def format_text(text):
     return text.replace("\n", "\\n")
 
-# -------------------------
-# Button Action
-# -------------------------
-if st.button("Check Email", use_container_width=True):
+# Submit button
+if st.button("Check Email"):
 
-    if not subject or not email_text or not sender_email:
+    if not subject or not email_text or not sender_email or not sender_domain:
         st.warning("⚠️ Please fill all fields")
     else:
         try:
-            # Format input
+            # Format email text
+            formatted_text = format_text(email_text)
+
             data = {
                 "subject": subject,
-                "email_text": format_text(email_text),
-                "sender_email": sender_email
+                "email_text": formatted_text,
+                "sender_email": sender_email,
+                "sender_domain": sender_domain
             }
 
-            # API Call
             response = requests.post(API_URL, json=data)
 
             if response.status_code == 200:
                 result = response.json()["message"]
 
-                label = result["label"].lower()
+                label = result["label"]
                 confidence = result["confidence"]
 
-                # -------------------------
-                # UI Output
-                # -------------------------
-                st.markdown("### 📊 Result")
-
-                # Progress bar
-                st.progress(confidence)
-
+                # UI Display
                 if label == "spam":
-                    st.error(f"🚨 Spam ({confidence*100:.2f}% confidence)")
-
-                elif label in ["ham", "not spam"]:
+                    st.error(f"🚨 Spam Detected ({confidence*100:.2f}% confidence)")
+                elif label == "Not spam":
                     st.success(f"✅ Not Spam ({confidence*100:.2f}% confidence)")
-
                 else:
                     st.warning(f"⚠️ Uncertain ({confidence*100:.2f}% confidence)")
 

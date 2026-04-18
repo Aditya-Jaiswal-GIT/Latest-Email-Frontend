@@ -1,1 +1,1 @@
-url = "https://newemail2-latest.onrender.com/predict"
+url = "https://newemail-latest.onrender.com/predict"
