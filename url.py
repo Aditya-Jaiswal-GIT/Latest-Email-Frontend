@@ -1,0 +1,1 @@
+url = "https://newemail-latest.onrender.com/predict"
